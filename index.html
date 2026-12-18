@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RoyalChess</title>
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#090b0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RoyalChess"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><button id="menu" aria-label="Menü">☰</button><b class="logo">RoyalChess</b></header>
+<aside id="side">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17 2 6l5.5 4.5L12 3l4.5 7.5L22 6l-1 11z"/><rect x="4" y="19" width="16" height="2.5" rx="1"/></svg>Royal<span>Chess</span></div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+<section id="v-home" class="view">
+  <div class="hero card">
+    <div>
+      <p class="mu" id="greet"></p>
+      <h1>Bereit für die nächste Partie?</h1>
+      <p class="mu">Fordere Spieler heraus, schlage den Computer oder trainiere Taktik.</p>
+      <div class="row"><button class="btn pri" data-go="online">Jetzt spielen</button><button class="btn" data-go="friends">Mit Freunden spielen</button><button class="btn" data-go="computer">Gegen Computer spielen</button></div>
+    </div>
+    <div class="crown">♛</div>
+  </div>
+  <h2>Spielmodi</h2>
+  <div class="grid4" id="modes"></div>
+  <div class="cols">
+    <div class="card"><h3>Letzte Partien</h3><div id="recent"></div></div>
+    <div class="card"><h3>Persönliche Statistiken</h3><div class="stats" id="hstats"></div></div>
+  </div>
+</section>
+
+<section id="v-game" class="view">
+  <h1 id="gt"></h1>
+  <div id="setup" class="card"><p class="mu" id="gdesc"></p><div id="opts"></div><button class="btn pri" id="start">Partie starten</button></div>
+  <div id="gwrap" class="gwrap" hidden>
+    <div id="slot-g" class="slot"></div>
+    <div class="panel card">
+      <div class="pl" id="pt"><span id="ptn"></span><b class="clk" id="ptc"></b></div>
+      <div id="turn" class="turn"></div>
+      <div id="moves" class="moves"></div>
+      <div class="pl" id="pb"><span id="pbn"></span><b class="clk" id="pbc"></b></div>
+      <div class="row"><button class="btn" id="undo">↶ Zurück</button><button class="btn" id="flip">⇅ Drehen</button><button class="btn" id="restart">Neustart</button><button class="btn" id="resign">Aufgeben</button><button class="btn" id="again">Optionen</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-tactics" class="view">
+  <h1>Taktiktraining</h1>
+  <div class="gwrap">
+    <div id="slot-t" class="slot"></div>
+    <div class="panel card"><h3 id="tt"></h3><p id="tmsg" class="mu"></p><div class="row"><button class="btn" id="thint">Tipp</button><button class="btn pri" id="tnext">Nächstes Rätsel</button></div></div>
+  </div>
+</section>
+
+<section id="v-learn" class="view"><h1>Lernen</h1><div id="lessons"></div></section>
+
+<section id="v-stats" class="view">
+  <h1>Statistiken</h1>
+  <div class="stats" id="sstats"></div>
+  <div class="card" style="margin-top:16px"><h3>Partienverlauf</h3><div id="shist"></div></div>
+  <div class="card"><h3>Weltrangliste</h3><div id="lb" class="mu">Nur mit laufendem Server verfügbar.</div></div>
+</section>
+
+<section id="v-settings" class="view">
+  <h1>Einstellungen</h1>
+  <div class="card"><h3>Profil</h3><input id="name" maxlength="20" placeholder="Dein Name"></div>
+  <div class="card"><h3>Design</h3><div id="themes" class="seg"></div></div>
+  <div class="card"><h3>Schachbrett</h3><div id="boards" class="seg"></div></div>
+  <div class="card"><h3>Figurenstil</h3><div id="pieces" class="seg"></div></div>
+  <div class="card"><h3>Weitere Optionen</h3><label class="chk"><input type="checkbox" id="hints"> Mögliche Züge anzeigen</label><button class="btn" id="reset">Statistiken zurücksetzen</button></div>
+</section>
+</main>
+
+<div id="park" hidden><div id="board"></div></div>
+<div id="promo" hidden><div class="card box"></div></div>
+<script src="chess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
